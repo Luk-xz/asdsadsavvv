@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta Empleo - Búsqueda rápida de prácticas y primeros empleos para estudiantes y recién egresados.">
+  <title>Conecta Empleo · Inicio y Ofertas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header | Principio: Consistencia y estándares, Navegación focalizada -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">CE</span>Conecta Empleo</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page"><span class="icono" aria-hidden="true">🎓</span>Estudiantes</a></li>
+        <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">💼</span>Cambio de sector</a></li>
+        <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">♿</span>Postulación guiada</a></li>
+      </ul>
+    </nav>
+    <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+      <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+      <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+      <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <!-- Bloque: Cabecera de página | Principio: Jerarquía visual -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Estudiantes y recién egresados (Móvil)</span>
+      <h1>Encuentra tus prácticas o primer empleo</h1>
+      <p>Filtra ofertas compatibles con tu carrera y recibe alertas antes de cada cierre.</p>
+    </div>
+
+    <!-- Bloque: HERO + Buscador con Voz | Principio: Flexibilidad y eficiencia, Resolver para uno extender a muchos -->
+    <section class="heroe" aria-labelledby="heroe-titulo">
+      <h2 id="heroe-titulo">Hola, Valeria 👋</h2>
+      <p>Busca oportunidades cerca de ti o dicta por voz mientras te desplazas.</p>
+      <form class="buscador" role="search" onsubmit="event.preventDefault(); mostrarToast('Buscando ofertas para: ' + (document.getElementById('buscar-oferta').value || 'todas las áreas'));">
+        <label for="buscar-oferta" class="solo-lector">Puesto, carrera o empresa</label>
+        <input id="buscar-oferta" type="search" placeholder="Puesto, carrera o empresa" autocomplete="off">
+        <button type="button" class="btn btn-borde btn-icono btn-voz" data-voz="#buscar-oferta" data-voz-texto="Prácticas Ingeniería de Sistemas remoto" aria-label="Buscar por voz">🎤</button>
+        <button class="btn btn-primario" type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Bloque: CHIPS de filtro | Principio: Clasificación múltiple, Reconocer antes que recordar -->
+    <section class="seccion" aria-labelledby="filtros-titulo">
+      <h2 id="filtros-titulo">Filtros rápidos</h2>
+      <div class="chips" data-destino="#lista-ofertas" role="group" aria-label="Filtros de modalidad y ubicación">
+        <button type="button" class="chip" aria-pressed="false" data-filtro="practicas">Prácticas</button>
+        <button type="button" class="chip" aria-pressed="false" data-filtro="remoto">Remoto</button>
+        <button type="button" class="chip" aria-pressed="false" data-filtro="medio-tiempo">Medio tiempo</button>
+        <button type="button" class="chip" aria-pressed="false" data-filtro="lima">Lima</button>
+      </div>
+    </section>
+
+    <!-- Bloque: IA Recomendador | Principio: Divulgación progresiva, Transparencia y Control Human-AI -->
+    <section class="ia-panel seccion" aria-labelledby="ia-titulo">
+      <span class="ia-etiqueta">✨ IA · Simulación</span>
+      <h2 id="ia-titulo" class="mb-0">Ofertas compatibles contigo</h2>
+      <div class="ia-sugerencia">
+        <div class="fila-entre">
+          <strong>3 vacantes seleccionadas según tu perfil</strong>
+          <span class="insignia insignia--ia">Compatibilidad media: 88 %</span>
+        </div>
+        <button class="btn btn-texto" type="button" data-toggle="#ia-porque-p1" aria-expanded="false">¿Por qué veo esto?</button>
+        <p id="ia-porque-p1" class="ia-porque" hidden>Porque estudias <strong>Ingeniería de Sistemas</strong>, cuentas con <strong>6 meses de prácticas previas</strong> y indicaste un sueldo esperado de <strong>S/ 1 800</strong>.</p>
+        <div class="ia-acciones">
+          <button class="btn btn-borde" type="button" data-abrir="#dlg-criterios-p1">Editar criterios</button>
+          <button class="btn btn-texto" type="button" data-descartar="Sugerencia descartada. Recalibraremos tus ofertas.">Descartar recomendación</button>
+        </div>
+      </div>
+      <p class="ia-aviso">La IA puede equivocarse. Verifica los requisitos oficiales de cada empresa antes de postular.</p>
+    </section>
+
+    <!-- Modal para editar criterios IA -->
+    <dialog class="modal" id="dlg-criterios-p1" aria-labelledby="dlg-criterios-t">
+      <h2 id="dlg-criterios-t">Editar criterios de recomendación</h2>
+      <fieldset>
+        <legend>Variables activas en tu perfil</legend>
+        <label class="opcion"><input type="checkbox" checked> Carrera: Ingeniería de Sistemas</label>
+        <label class="opcion"><input type="checkbox" checked> Experiencia: 6 meses de prácticas</label>
+        <label class="opcion"><input type="checkbox" checked> Sueldo esperado: S/ 1 800</label>
+        <label class="opcion"><input type="checkbox"> Solo disponibilidad inmediata</label>
+      </fieldset>
+      <div class="modal-acciones">
+        <button class="btn btn-borde" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="button" data-cerrar data-toast="Criterios actualizados. Ofertas recalculadas.">Aplicar cambios</button>
+      </div>
+    </dialog>
+
+    <!-- Bloque: CARDS x3 | Principio: Mapeo, Retroalimentación, Ley de Fitts (botones accesibles al pulgar) -->
+    <section class="seccion" aria-labelledby="ofertas-titulo">
+      <h2 id="ofertas-titulo">Resultados destacados</h2>
+      <div id="lista-ofertas" class="grid-3" data-filtrable>
+
+        <!-- Tarjeta 1 -->
+        <article class="tarjeta tarjeta--destacada" data-cat="practicas remoto medio-tiempo lima">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h3>Practicante de Desarrollo Web</h3>
+              <span class="texto-suave negrita">TechAndes Perú S.A.C.</span>
+            </div>
+            <span class="insignia insignia--exito">94 % compatible</span>
+          </div>
+          <ul class="tarjeta-meta">
+            <li>💰 S/ 1 850</li>
+            <li>🕒 Remoto · Medio tiempo</li>
+            <li>📍 Lima</li>
+          </ul>
+          <p class="insignia insignia--aviso">⏰ Cierra en 2 días</p>
+          <div class="tarjeta-acciones">
+            <button class="btn btn-primario btn-bloque" type="button" data-toggle="#check-oferta-1" aria-expanded="true">Ver requisitos</button>
+            <button class="btn btn-borde btn-bloque" type="button" data-guardar="Guardado ★ Te enviaremos un recordatorio 24 h antes del cierre.">☆ Guardar</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="tarjeta" data-cat="practicas lima">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h3>Practicante de Soporte TI y Datos</h3>
+              <span class="texto-suave negrita">Financiera Soluciones</span>
+            </div>
+            <span class="insignia insignia--exito">87 % compatible</span>
+          </div>
+          <ul class="tarjeta-meta">
+            <li>💰 S/ 1 800</li>
+            <li>🏢 Híbrido · Tiempo completo</li>
+            <li>📍 Lima (San Isidro)</li>
+          </ul>
+          <p class="insignia insignia--aviso">⏰ Cierra en 5 días</p>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-bloque" href="pantalla3.html">Ver requisitos</a>
+            <button class="btn btn-borde btn-bloque" type="button" data-guardar="Guardado ★ Recordatorio programado antes del cierre.">☆ Guardar</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="tarjeta" data-cat="remoto medio-tiempo">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h3>Asistente Junior de QA Software</h3>
+              <span class="texto-suave negrita">NubeSur Digital</span>
+            </div>
+            <span class="insignia insignia--info">82 % compatible</span>
+          </div>
+          <ul class="tarjeta-meta">
+            <li>💰 S/ 1 950</li>
+            <li>🕒 Remoto · Medio tiempo</li>
+            <li>📍 Todo el Perú</li>
+          </ul>
+          <p class="insignia insignia--aviso">⏰ Cierra en 7 días</p>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-bloque" href="pantalla3.html">Ver requisitos</a>
+            <button class="btn btn-borde btn-bloque" type="button" data-guardar="Guardado ★ Recordatorio activado para esta oferta.">☆ Guardar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bloque: CHECK de requisitos | Principio: Prevención de errores, Divulgación progresiva -->
+    <section id="check-oferta-1" class="tarjeta tarjeta--acento seccion" aria-labelledby="check-titulo">
+      <div class="fila-entre">
+        <h2 id="check-titulo">Verificación previa: Practicante de Desarrollo Web</h2>
+        <span class="insignia insignia--aviso">Revisión obligatoria</span>
+      </div>
+      <p class="texto-suave">Comprueba tu perfil frente a los requisitos de <strong>TechAndes Perú S.A.C.</strong> antes de iniciar tu postulación:</p>
+      <ul class="lista-check">
+        <li class="cumple">Estudiante de 8.º ciclo o egresado de Ingeniería de Sistemas (Cumples)</li>
+        <li class="cumple">Experiencia mínima de 6 meses en proyectos web o prácticas (Cumples)</li>
+        <li class="no-cumple">Inglés intermedio certificado — <strong>Requisito indispensable</strong> (Falta en tu perfil)</li>
+      </ul>
+      <div class="alerta alerta--aviso" role="note">
+        <span class="icono" aria-hidden="true">⚠️</span>
+        <p class="mb-0">Te falta 1 requisito indispensable (<strong>Inglés intermedio</strong>). Puedes adjuntar tu constancia en el siguiente paso o reforzar tu perfil antes de enviar.</p>
+      </div>
+      <div class="fila">
+        <a class="btn btn-primario" href="pantalla3.html">Continuar a postulación guiada</a>
+        <a class="btn btn-borde" href="pantalla2.html">Ver cursos para cerrar brecha</a>
+      </div>
+    </section>
+
+    <!-- Bloque: Nota HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Divulgación progresiva → desplegables en "¿Por qué veo esto?" y verificación de requisitos antes de postular.</li>
+        <li><strong>Usabilidad:</strong> Prevención de errores → checklist visual de requisitos previos que alerta sobre el inglés intermedio faltante antes de enviar.</li>
+        <li><strong>Diseño inclusivo:</strong> Resolver para uno, extender a muchos → búsqueda por voz y botones grandes de ancho completo (<code>.btn-bloque</code>) optimizados para uso con el pulgar en movimiento.</li>
+        <li><strong>Diseño de interacción:</strong> Retroalimentación → cambio inmediato de estado en botón "★ Guardado" con mensaje toast de recordatorio programado.</li>
+        <li><strong>IA / interfaz emergente:</strong> Recomendador con % de compatibilidad + control mediante explicación "¿Por qué veo esto?", edición de criterios y descarte con opción Deshacer.</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco humo (#F7F8FA) · 30 % Azul marino (#1E3A5F) · 10 % Ámbar (#F59E0B).</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<!-- Bloque: NAV-INF móvil | Principio: Ley de Fitts, Alcance del pulgar -->
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  <ul>
+    <li><a href="index.html" aria-current="page"><span class="icono" aria-hidden="true">🏠</span>Inicio</a></li>
+    <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">📋</span>Postulaciones</a></li>
+    <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">👤</span>Perfil</a></li>
+  </ul>
+</nav>
+
+<!-- Bloque: Footer | Principio: Consistencia -->
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 Conecta Empleo · HCI EB1 · Tu Nombre – U2023XXXXX</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
