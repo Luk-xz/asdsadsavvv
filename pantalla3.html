@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta Empleo - Postulación guiada en 3 pasos con lectura asistida, voz y lenguaje sencillo.">
+  <title>Conecta Empleo · Postulación Guiada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header | Principio: Consistencia y estándares -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">CE</span>Conecta Empleo</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html"><span class="icono" aria-hidden="true">🎓</span>Estudiantes</a></li>
+        <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">💼</span>Cambio de sector</a></li>
+        <li><a href="pantalla3.html" aria-current="page"><span class="icono" aria-hidden="true">♿</span>Postulación guiada</a></li>
+      </ul>
+    </nav>
+    <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+      <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+      <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+      <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <!-- Bloque: ETAPAS | Principio: Visibilidad del estado del sistema -->
+    <ol class="etapas" aria-label="Progreso de postulación">
+      <li class="hecho">Datos</li>
+      <li class="actual" aria-current="step">Documentos</li>
+      <li>Confirmar</li>
+    </ol>
+
+    <!-- Bloque: TITULO con texto simple | Principio: Etiquetado claro, Información perceptible -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Postulación accesible y guiada (Móvil)</span>
+      <h1>Postula en 3 pasos</h1>
+      <p>Sigue esta guía paso a paso. Puedes usar tu voz o pedir ayuda al asistente en cualquier momento.</p>
+    </div>
+
+    <!-- Bloque: ESCANER simulación | Principio: Información perceptible, Control del usuario -->
+    <section class="simulacion seccion" aria-labelledby="escaner-titulo">
+      <span class="ia-etiqueta">✨ IA · Simulación</span>
+      <h2 id="escaner-titulo">📷 Leer certificado o CV con la cámara</h2>
+      <p>Toma una foto de tu documento. La IA extraerá tus datos para que tú los revises y confirmes uno por uno.</p>
+      <button class="btn btn-secundario btn-grande" type="button" data-toast="Documento leído: Nombre, DNI y Teléfono verificados. Revisa los campos abajo.">Escanear documento ahora</button>
+      <p class="ia-aviso mt-4 mb-0">La IA puede equivocarse al leer letras borrosas. Revisa cada campo antes de enviar.</p>
+    </section>
+
+    <!-- Bloque: GLOSARIO | Principio: Etiquetado claro, Lenguaje simple -->
+    <details class="glosario seccion">
+      <summary>📖 Ayuda: ¿Qué significan las palabras de esta oferta?</summary>
+      <dl>
+        <dt class="negrita">Modalidad híbrida</dt>
+        <dd>Significa que trabajas algunos días desde tu casa y otros días vas a la oficina de la empresa.</dd>
+        <dt class="negrita">Experiencia comprobable</dt>
+        <dd>Significa tener un certificado, constancia o boleta que demuestre que trabajaste o hiciste prácticas antes.</dd>
+        <dt class="negrita">Remuneración bruta</dt>
+        <dd>Es el sueldo total antes de los descuentos de ley (como seguro de salud o fondo de pensiones).</dd>
+      </dl>
+    </details>
+
+    <!-- Bloque: CHAT asistente con voz | Principio: Información perceptible, Ayuda y documentación -->
+    <section class="chat seccion" data-chat="Hola, soy tu guía de Conecta Empleo. Puedo leerte los requisitos o explicarte palabras difíciles. Mis respuestas son sugerencias: tú decides." aria-labelledby="chat-ayuda-titulo">
+      <div class="chat-cabecera">
+        <strong id="chat-ayuda-titulo">✨ Asistente por voz y texto</strong>
+        <span class="insignia insignia--ia">IA · Simulación</span>
+      </div>
+      <div class="chat-mensajes"></div>
+      <div class="chat-sugerencias">
+        <button type="button" class="chip" data-preguntar="¿Qué significa híbrido?">¿Qué significa híbrido?</button>
+        <button type="button" class="chip" data-preguntar="¿Cumplo los requisitos?">¿Cumplo los requisitos?</button>
+        <button type="button" class="btn btn-texto" data-toast="Conversación borrada. Puedes empezar una nueva consulta.">🗑️ Borrar chat</button>
+      </div>
+      <form class="chat-form">
+        <label for="chat-voz-input" class="solo-lector">Escribe o dicta tu pregunta</label>
+        <input id="chat-voz-input" placeholder="Escribe o toca el micrófono para hablar…" autocomplete="off">
+        <button type="button" class="btn btn-borde btn-icono btn-voz" data-voz="#chat-voz-input" data-voz-texto="¿Qué significa híbrido?" aria-label="Hablar por voz">🎤</button>
+        <button class="btn btn-primario" type="submit">Preguntar</button>
+      </form>
+      <p class="ia-aviso" style="padding:0 1rem .75rem">La IA puede equivocarse. Verifica tus datos personales antes de confirmar tu postulación.</p>
+    </section>
+
+    <!-- Bloque: AUTOCOMP + PRIV + FORM | Principio: Restricciones y cierre del diálogo, Prevención de errores -->
+    <section class="tarjeta seccion" aria-labelledby="form-guiado-titulo">
+      <h2 id="form-guiado-titulo">Revisa tus datos y envía tu postulación</h2>
+
+      <div class="alerta alerta--exito" role="status">
+        <span class="icono" aria-hidden="true">✅</span>
+        <p class="mb-0">Rellenamos los datos que ya registraste. Toca cualquier casilla si deseas corregirla.</p>
+      </div>
+
+      <form class="formulario" data-validar data-exito="Postulación registrada. Código CE-2481. Te avisaremos cada cambio de estado" data-confirmar="#dlg-confirmar-p3">
+        <div class="campo">
+          <label for="p3-nombre">Nombre completo <span class="requerido" aria-hidden="true">*</span></label>
+          <input id="p3-nombre" name="nombre" required autocomplete="name" value="Valeria Mendoza Ríos" aria-describedby="p3-nombre-err">
+          <p class="msg-error" id="p3-nombre-err"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="p3-dni">Número de DNI <span class="requerido" aria-hidden="true">*</span></label>
+            <input id="p3-dni" name="dni" required inputmode="numeric" pattern="[0-9]{8}" value="74829103" aria-describedby="p3-dni-ayuda p3-dni-err">
+            <span class="ayuda" id="p3-dni-ayuda">8 dígitos sin espacios.</span>
+            <p class="msg-error" id="p3-dni-err"></p>
+          </div>
+
+          <div class="campo">
+            <label for="p3-telefono">Teléfono celular <span class="requerido" aria-hidden="true">*</span></label>
+            <input id="p3-telefono" name="telefono" type="tel" required autocomplete="tel" value="987 654 321" aria-describedby="p3-tel-ayuda p3-tel-err">
+            <span class="ayuda" id="p3-tel-ayuda">Aquí te enviaremos avisos por mensaje.</span>
+            <p class="msg-error" id="p3-tel-err"></p>
+          </div>
+        </div>
+
+        <!-- Bloque: PRIVacidad | Principio: Control y confianza -->
+        <fieldset>
+          <legend>🔒 ¿Quién puede ver tus documentos?</legend>
+          <label class="opcion"><input type="radio" name="privacidad-doc" checked> Solo la empresa de esta oferta</label>
+          <label class="opcion"><input type="radio" name="privacidad-doc"> Empresas verificadas en Conecta Empleo</label>
+          <label class="opcion"><input type="radio" name="privacidad-doc"> Nadie (solo guardar en mi cuenta)</label>
+        </fieldset>
+
+        <button class="btn btn-primario btn-grande btn-bloque" type="submit">Enviar postulación</button>
+      </form>
+    </section>
+
+    <!-- Modal de confirmación antes de enviar | Principio: Restricciones y cierre del diálogo -->
+    <dialog class="modal" id="dlg-confirmar-p3" aria-labelledby="dlg-p3-titulo">
+      <h2 id="dlg-p3-titulo">¿Confirmas el envío de tu postulación?</h2>
+      <p>Tus datos (Valeria Mendoza Ríos · DNI 74829103) se enviarán de forma segura. Recibirás tu código de seguimiento al instante.</p>
+      <div class="modal-acciones">
+        <button class="btn btn-borde btn-grande" type="button" data-cerrar>Revisar datos</button>
+        <button class="btn btn-primario btn-grande" type="button" data-confirmar-ok>Sí, enviar ahora</button>
+      </div>
+    </dialog>
+
+    <!-- Bloque: Nota HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Etiquetado claro → título directo ("Postula en 3 pasos") y glosario desplegable con definiciones en lenguaje cotidiano.</li>
+        <li><strong>Usabilidad:</strong> Visibilidad del estado → barra superior de etapas (Datos → Documentos → Confirmar) y notificación final con código único (CE-2481).</li>
+        <li><strong>Diseño inclusivo:</strong> Información perceptible → botones grandes (<code>.btn-grande</code>), entrada por voz en el chat, etiquetas explícitas y alto contraste disponible.</li>
+        <li><strong>Diseño de interacción:</strong> Restricciones y cierre del diálogo → validación obligatoria de campos y modal de confirmación antes de ejecutar el envío definitivo.</li>
+        <li><strong>IA / interfaz emergente:</strong> Asistente conversacional con voz + escáner simulado de documentos con revisión manual obligatoria y opción de borrar conversación.</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco humo (#F7F8FA) · 30 % Azul marino (#1E3A5F) · 10 % Ámbar (#F59E0B).</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<!-- Bloque: NAV-INF móvil | Principio: Alcance del pulgar, Navegación simple -->
+<nav class="nav-inferior" aria-label="Navegación móvil">
+  <ul>
+    <li><a href="index.html"><span class="icono" aria-hidden="true">🏠</span>Inicio</a></li>
+    <li><a href="pantalla2.html"><span class="icono" aria-hidden="true">📋</span>Postulaciones</a></li>
+    <li><a href="pantalla3.html" aria-current="page"><span class="icono" aria-hidden="true">❓</span>Ayuda</a></li>
+  </ul>
+</nav>
+
+<!-- Bloque: Footer | Principio: Consistencia -->
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 Conecta Empleo · HCI EB1 · Tu Nombre – U2023XXXXX</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>
+window.RESPUESTAS_IA = [
+  {
+    claves: ["híbrido", "hibrido"],
+    texto: "Modalidad híbrida significa que trabajas algunos días desde tu casa por internet y otros días vas de forma presencial a la oficina."
+  },
+  {
+    claves: ["cumplo", "requisitos"],
+    texto: "Cumples con tu carrera y experiencia previa. Solo recuerda verificar tu constancia de inglés intermedio antes de confirmar."
+  }
+];
+</script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
