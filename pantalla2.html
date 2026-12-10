@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta Empleo - Comparador de ofertas, análisis de habilidades transferibles y seguimiento de postulaciones.">
+  <title>Conecta Empleo · Comparar y Explorar</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Bloque: Header | Principio: Consistencia y estándares -->
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><span class="marca-logo" aria-hidden="true">CE</span>Conecta Empleo</a>
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html"><span class="icono" aria-hidden="true">🎓</span>Estudiantes</a></li>
+        <li><a href="pantalla2.html" aria-current="page"><span class="icono" aria-hidden="true">💼</span>Cambio de sector</a></li>
+        <li><a href="pantalla3.html"><span class="icono" aria-hidden="true">♿</span>Postulación guiada</a></li>
+      </ul>
+    </nav>
+    <div class="barra-acc" aria-label="Opciones de accesibilidad" role="group">
+      <button type="button" data-acc="menos" aria-label="Reducir tamaño de texto">A−</button>
+      <button type="button" data-acc="mas" aria-label="Aumentar tamaño de texto">A+</button>
+      <button type="button" data-acc="contraste" aria-pressed="false" aria-label="Alto contraste">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="contenedor">
+
+    <!-- Bloque: MIGAS | Principio: Orientación y puertas de entrada -->
+    <nav class="migas" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li><span aria-current="page">Comparar y explorar</span></li>
+      </ol>
+    </nav>
+
+    <!-- Bloque: Cabecera de página | Principio: Jerarquía visual -->
+    <div class="cabecera-pagina">
+      <span class="insignia insignia--info">Segmento: Profesionales con experiencia y cambio de sector (Escritorio)</span>
+      <h1>Compara ofertas y planifica tu transición laboral</h1>
+      <p>Evalúa condiciones lado a lado, descubre sectores afines a tus habilidades y monitorea tus procesos activos.</p>
+    </div>
+
+    <!-- Bloque: LATERAL (aside + main) | Principio: Aprender de la diversidad (adaptación a escritorio) -->
+    <div class="layout-lateral">
+
+      <!-- Columna lateral: PERFIL -->
+      <aside class="pila">
+        <section class="tarjeta" aria-labelledby="perfil-jorge">
+          <div class="fila">
+            <span class="avatar" aria-hidden="true">JR</span>
+            <div>
+              <h2 id="perfil-jorge" class="mb-0">Jorge R.</h2>
+              <span class="texto-suave">Coordinador Operativo · 7 años exp.</span>
+            </div>
+          </div>
+
+          <div class="progreso">
+            <span class="negrita">Perfil completado: 85 %</span>
+            <div class="progreso-pista" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Porcentaje de perfil completado">
+              <div class="progreso-barra" style="--valor:85%"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="mb-0">Habilidades clave</h3>
+            <div class="chips mt-4" role="list" aria-label="Habilidades registradas">
+              <span class="insignia insignia--info" role="listitem">Gestión de proyectos</span>
+              <span class="insignia insignia--info" role="listitem">Excel avanzado</span>
+              <span class="insignia insignia--info" role="listitem">Atención al cliente</span>
+            </div>
+          </div>
+
+          <button class="btn btn-borde btn-bloque" type="button" data-abrir="#dlg-habilidades">Actualizar habilidades</button>
+        </section>
+
+        <section class="tarjeta texto-centro" aria-label="Resumen de actividad">
+          <span class="dato-grande">2</span>
+          <span class="texto-suave">postulaciones en curso</span>
+        </section>
+      </aside>
+
+      <!-- Columna principal -->
+      <div class="pila">
+
+        <!-- Bloque: TABLA comparativa | Principio: Reconocer antes que recordar, Clasificación múltiple -->
+        <section class="seccion" aria-labelledby="tabla-titulo">
+          <h2 id="tabla-titulo">Comparación de 3 ofertas seleccionadas</h2>
+          <div class="tabla-scroll">
+            <table class="tabla">
+              <caption>Análisis comparativo por criterios clave (el mejor valor por fila está resaltado)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col">Analista de Operaciones<br><small>LogiPeru Cargo</small></th>
+                  <th scope="col">Ejecutivo de Experiencia<br><small>Banco Horizonte</small></th>
+                  <th scope="col">Coordinador de Procesos<br><small>Retail Pacífico</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Remuneración</th>
+                  <td>S/ 4 200</td>
+                  <td class="mejor">S/ 4 800 ✓</td>
+                  <td>S/ 4 100</td>
+                </tr>
+                <tr>
+                  <th scope="row">Modalidad</th>
+                  <td>Híbrido (3 días oficina)</td>
+                  <td>Presencial</td>
+                  <td class="mejor">100 % Remoto ✓</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ubicación</th>
+                  <td>Callao (Zona Logística)</td>
+                  <td>San Isidro, Lima</td>
+                  <td class="mejor">Flexible / Nacional ✓</td>
+                </tr>
+                <tr>
+                  <th scope="row">Beneficios</th>
+                  <td>EPS 70 % + movilidad</td>
+                  <td class="mejor">EPS 100 % + bono anual ✓</td>
+                  <td>Vales de alimentos + bono</td>
+                </tr>
+                <tr>
+                  <th scope="row">Línea de carrera</th>
+                  <td class="mejor">Jefatura de Flota en 18 meses ✓</td>
+                  <td>Especialista Senior CX</td>
+                  <td>Líder de Mejora Continua</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Bloque: IA Análisis de habilidades transferibles | Principio: Transparencia, Control y Reversibilidad -->
+        <section class="ia-panel seccion" aria-labelledby="ia-sectores-titulo">
+          <span class="ia-etiqueta">✨ IA · Simulación</span>
+          <h2 id="ia-sectores-titulo" class="mb-0">Sectores compatibles con tus habilidades</h2>
+
+          <div class="ia-sugerencia">
+            <div class="fila-entre">
+              <strong>1. Sector Logística y Cadena de Suministro</strong>
+              <span class="insignia insignia--exito">88 % compatibilidad</span>
+            </div>
+            <p class="mt-4">Tus habilidades transferibles en <strong>gestión de proyectos</strong> y <strong>Excel avanzado</strong> cubren el 88 % de los puestos de coordinación operativa sin requerir experiencia previa en almacenes.</p>
+            <button class="btn btn-texto" type="button" data-toggle="#ia-porque-log" aria-expanded="false">¿Por qué veo esto?</button>
+            <p id="ia-porque-log" class="ia-porque" hidden>Detectamos coincidencia directa entre tu dominio de <strong>Excel avanzado</strong> (tablas dinámicas, KPI) y <strong>gestión de proyectos</strong> con 140 ofertas activas en Logística.</p>
+            <div class="ia-acciones">
+              <button class="btn btn-primario" type="button" data-toast="Sector Logística añadido a tus preferencias de búsqueda.">Aceptar sugerencia</button>
+              <button class="btn btn-borde" type="button" data-abrir="#dlg-habilidades">Editar habilidades</button>
+              <button class="btn btn-texto" type="button" data-descartar="Sugerencia de Logística rechazada.">Rechazar</button>
+            </div>
+          </div>
+
+          <div class="ia-sugerencia">
+            <div class="fila-entre">
+              <strong>2. Sector Banca y Servicios Financieros (CX)</strong>
+              <span class="insignia insignia--info">74 % compatibilidad</span>
+            </div>
+            <p class="mt-4">Tu experiencia en <strong>atención al cliente</strong> y seguimiento de indicadores facilita la transición hacia roles de calidad y experiencia de usuario bancario.</p>
+            <button class="btn btn-texto" type="button" data-toggle="#ia-porque-ban" aria-expanded="false">¿Por qué veo esto?</button>
+            <p id="ia-porque-ban" class="ia-porque" hidden>Tus 7 años en <strong>atención al cliente</strong> coinciden con puestos de retención y mejora de servicio; solo necesitas reforzar normativa financiera básica.</p>
+            <div class="ia-acciones">
+              <button class="btn btn-primario" type="button" data-toast="Sector Banca añadido a tus preferencias de búsqueda.">Aceptar sugerencia</button>
+              <button class="btn btn-texto" type="button" data-descartar="Sugerencia de Banca rechazada.">Rechazar</button>
+            </div>
+          </div>
+
+          <p class="ia-aviso">La IA puede equivocarse. Usa este análisis como guía exploratoria y valida los requisitos de cada empresa.</p>
+        </section>
+
+        <!-- Modal editar habilidades -->
+        <dialog class="modal" id="dlg-habilidades" aria-labelledby="dlg-hab-t">
+          <h2 id="dlg-hab-t">Editar habilidades para análisis IA</h2>
+          <fieldset>
+            <legend>Selecciona las habilidades que deseas destacar</legend>
+            <label class="opcion"><input type="checkbox" checked> Gestión de proyectos</label>
+            <label class="opcion"><input type="checkbox" checked> Excel avanzado y análisis de datos</label>
+            <label class="opcion"><input type="checkbox" checked> Atención al cliente y resolución de conflictos</label>
+            <label class="opcion"><input type="checkbox"> Liderazgo de equipos operativos</label>
+          </fieldset>
+          <div class="modal-acciones">
+            <button class="btn btn-borde" type="button" data-cerrar>Cancelar</button>
+            <button class="btn btn-primario" type="button" data-cerrar data-toast="Habilidades actualizadas. Porcentajes recalculados.">Guardar habilidades</button>
+          </div>
+        </dialog>
+
+        <!-- Bloque: CARDS x3 Ruta de capacitación | Principio: Mapeo, Aprender de la diversidad -->
+        <section class="seccion" aria-labelledby="rutas-titulo">
+          <h2 id="rutas-titulo">Ruta de capacitación para cerrar brechas</h2>
+          <div class="grid-3">
+
+            <article class="tarjeta">
+              <div class="tarjeta-cabecera">
+                <h3>Gestión de Inventarios y KPI Logísticos</h3>
+                <span class="insignia insignia--exito">Gratuito</span>
+              </div>
+              <ul class="tarjeta-meta">
+                <li>🎓 Certificación: Conecta Empleo + Cámara Logística</li>
+                <li>⏱️ Duración: 4 semanas (16 h)</li>
+              </ul>
+              <p>Cierra la brecha técnica para puestos de Analista de Operaciones.</p>
+              <div class="tarjeta-acciones">
+                <button class="btn btn-primario" type="button" data-toast="¡Inscrito en Gestión de Inventarios! Revisa tu correo.">Inscribirme</button>
+                <button class="btn btn-borde" type="button" data-guardar="Curso guardado en tu ruta de aprendizaje.">☆ Guardar</button>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta-cabecera">
+                <h3>Power BI aplicado a Operaciones</h3>
+                <span class="insignia insignia--aviso">Pago · S/ 149</span>
+              </div>
+              <ul class="tarjeta-meta">
+                <li>🎓 Certificación: Instituto DataPro</li>
+                <li>⏱️ Duración: 6 semanas (24 h)</li>
+              </ul>
+              <p>Potencia tu nivel de Excel avanzado creando tableros gerenciales.</p>
+              <div class="tarjeta-acciones">
+                <button class="btn btn-primario" type="button" data-toast="Preinscripción registrada en Power BI.">Inscribirme</button>
+                <button class="btn btn-borde" type="button" data-guardar="Curso guardado en tu ruta de aprendizaje.">☆ Guardar</button>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta-cabecera">
+                <h3>Experiencia del Cliente en Banca Digital</h3>
+                <span class="insignia insignia--exito">Gratuito</span>
+              </div>
+              <ul class="tarjeta-meta">
+                <li>🎓 Certificación: Escuela Financiera</li>
+                <li>⏱️ Duración: 3 semanas (12 h)</li>
+              </ul>
+              <p>Adapta tu experiencia en servicio al cliente al sector bancario.</p>
+              <div class="tarjeta-acciones">
+                <button class="btn btn-primario" type="button" data-toast="¡Inscrito en Experiencia del Cliente en Banca!">Inscribirme</button>
+                <button class="btn btn-borde" type="button" data-guardar="Curso guardado en tu ruta de aprendizaje.">☆ Guardar</button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Bloque: PESTAÑAS + PASOS | Principio: Divulgación progresiva, Visibilidad del estado -->
+        <section class="pestanas tarjeta seccion" aria-labelledby="postulaciones-titulo">
+          <h2 id="postulaciones-titulo">Mis postulaciones</h2>
+          <div role="tablist" aria-label="Estado de postulaciones">
+            <button role="tab" id="tab-proceso" aria-controls="panel-proceso" aria-selected="true">En proceso (1)</button>
+            <button role="tab" id="tab-finalizadas" aria-controls="panel-finalizadas" aria-selected="false">Finalizadas (2)</button>
+          </div>
+
+          <div role="tabpanel" id="panel-proceso" aria-labelledby="tab-proceso">
+            <div class="fila-entre mb-0">
+              <h3 class="mb-0">Analista de Operaciones · LogiPeru Cargo</h3>
+              <span class="insignia insignia--acento">Etapa actual: Entrevista</span>
+            </div>
+            <p class="texto-suave mt-4">Seguimiento en tiempo real de tu candidatura:</p>
+            <ol class="pasos" id="pasos-jorge">
+              <li class="hecho">
+                <span class="paso-titulo">Enviado</span>
+                <span class="paso-detalle">01/12/2026 · CV y perfil verificados</span>
+              </li>
+              <li class="hecho">
+                <span class="paso-titulo">En revisión</span>
+                <span class="paso-detalle">04/12/2026 · Filtro curricular superado</span>
+              </li>
+              <li class="actual">
+                <span class="paso-titulo">Entrevista</span>
+                <span class="paso-detalle">Programada para el 10/12/2026 · 10:00 a. m. (Virtual)</span>
+              </li>
+              <li>
+                <span class="paso-titulo">Resultado</span>
+                <span class="paso-detalle">Pendiente de evaluación final</span>
+              </li>
+            </ol>
+            <button class="btn btn-borde" type="button" data-avanzar="#pasos-jorge">Simular actualización</button>
+          </div>
+
+          <div role="tabpanel" id="panel-finalizadas" aria-labelledby="tab-finalizadas" hidden>
+            <ul class="lista-check">
+              <li class="cumple"><strong>Supervisor de Turno · TransAndina</strong> — Finalizado el 18/11/2026 (Oferta recibida)</li>
+              <li class="no-cumple"><strong>Jefe de Almacén · Distribuidora Norte</strong> — Finalizado el 02/11/2026 (Proceso cerrado por la empresa)</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Bloque: Nota HCI obligatoria -->
+    <details class="desplegable nota-hci">
+      <summary>Decisiones de diseño HCI de esta pantalla</summary>
+      <ul>
+        <li><strong>Arquitectura de información:</strong> Clasificación múltiple → comparación estructurada por criterios en tabla y organización por pestañas entre procesos activos y finalizados.</li>
+        <li><strong>Usabilidad:</strong> Reconocer antes que recordar → tabla comparativa con resaltado visual (<code>.mejor</code>) que evita memorizar sueldos y beneficios entre ofertas.</li>
+        <li><strong>Diseño inclusivo:</strong> Aprender de la diversidad → layout de escritorio de dos columnas (<code>.layout-lateral</code>) y rutas de capacitación diseñadas para reconversión laboral.</li>
+        <li><strong>Diseño de interacción:</strong> Mapeo → controles de inscripción y guardado ubicados directamente dentro de cada tarjeta de curso al que afectan.</li>
+        <li><strong>IA / interfaz emergente:</strong> Análisis de habilidades transferibles y brechas + control del usuario mediante botones Aceptar, Rechazar (con Deshacer), Editar habilidades y "¿Por qué veo esto?".</li>
+        <li><strong>Color 60-30-10:</strong> 60 % Blanco humo (#F7F8FA) · 30 % Azul marino (#1E3A5F) · 10 % Ámbar (#F59E0B).</li>
+      </ul>
+    </details>
+
+  </div>
+</main>
+
+<!-- Bloque: Footer | Principio: Consistencia -->
+<footer class="pie">
+  <div class="contenedor fila-entre">
+    <span>© 2026 Conecta Empleo · HCI EB1 · Tu Nombre – U2023XXXXX</span>
+    <a href="#contenido">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
